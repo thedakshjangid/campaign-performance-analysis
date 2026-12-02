@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaign Performance Report</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2328;background:#fff;max-width:900px;margin:0 auto;padding:24px 16px;line-height:1.5}
+h1{font-size:1.6rem;margin-bottom:4px} h2{font-size:1.15rem;margin-top:2rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.k{border:1px solid #d8dee4;border-radius:8px;padding:10px 12px} .k b{display:block;font-size:1.3rem}
+.k span{color:#59636e;font-size:.85rem} img{max-width:100%;height:auto}
+table.t{border-collapse:collapse;font-size:.85rem;width:100%;overflow-x:auto;display:block}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid #d8dee4;text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left} .note{color:#59636e;font-size:.9rem}
+</style></head><body>
+<h1>Facebook Ads Campaign Performance</h1>
+<p class="note">Public dataset of 1,143 ads from one advertiser's three campaigns. Spend is in the dataset's own currency units.</p>
+<div class="kpis">
+<div class="k"><b>213,434,828</b><span>Impressions</span></div>
+<div class="k"><b>0.018%</b><span>Click-through rate</span></div>
+<div class="k"><b>1.54</b><span>Cost per click</span></div>
+<div class="k"><b>1,079</b><span>Purchases</span></div>
+<div class="k"><b>54.41</b><span>Cost per purchase</span></div>
+</div>
+<h2>1. Spend vs results by campaign</h2>
+<img src="figures/spend_vs_purchases.png" alt="Share of spend and share of purchases by campaign">
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>campaign</th>
+      <th>ads</th>
+      <th>impressions</th>
+      <th>clicks</th>
+      <th>spent</th>
+      <th>purchases</th>
+      <th>ctr_pct</th>
+      <th>cpc</th>
+      <th>cost_per_purchase</th>
+      <th>share_of_spend_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Campaign C (1178)</td>
+      <td>625</td>
+      <td>204823716</td>
+      <td>36068</td>
+      <td>55,662.15</td>
+      <td>872</td>
+      <td>0.0176</td>
+      <td>1.54</td>
+      <td>63.83</td>
+      <td>94.80</td>
+    </tr>
+    <tr>
+      <td>Campaign B (936)</td>
+      <td>464</td>
+      <td>8128187</td>
+      <td>1984</td>
+      <td>2,893.37</td>
+      <td>183</td>
+      <td>0.0244</td>
+      <td>1.46</td>
+      <td>15.81</td>
+      <td>4.90</td>
+    </tr>
+    <tr>
+      <td>Campaign A (916)</td>
+      <td>54</td>
+      <td>482925</td>
+      <td>113</td>
+      <td>149.71</td>
+      <td>24</td>
+      <td>0.0234</td>
+      <td>1.32</td>
+      <td>6.24</td>
+      <td>0.3000</td>
+    </tr>
+  </tbody>
+</table>
+<h2>2. Which audiences buy cheapest (Campaign C)</h2>
+<img src="figures/cost_per_purchase_by_segment.png" alt="Cost per purchase by age and gender">
+<h2>3. Click-through rate by audience</h2>
+<img src="figures/ctr_by_age.png" alt="CTR by age and gender">
+<p>Women clicked at 0.0208% vs men at 0.0145% (43.4% higher; two-proportion z-test p = 1.3e-257).
+In Campaign C, the 45-49 group cost 112.71 per purchase vs 37.43 for 30-34
+(difference 75.28, 95% bootstrap interval 54.97 to 101.44).
+So the audiences that click most are not the ones that buy cheapest.</p>
+<h2>4. Budget recommendation</h2>
+<p>Move 6.8% of Campaign C's spend (3,800.98) from 40-44 F, 45-49 F
+to 30-34 M, 30-34 F. If each audience kept its current cost per purchase, that would add about
+68 purchases (7.8%) for the same budget.
+This is an upper-bound estimate: costs usually rise as an audience gets more budget, so it should be tested with a small split first.</p>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>age</th>
+      <th>gender</th>
+      <th>spent</th>
+      <th>approved_conversion</th>
+      <th>cost_per_purchase</th>
+      <th>new_spent</th>
+      <th>new_purchases</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>30-34</td>
+      <td>M</td>
+      <td>7,476.07</td>
+      <td>243</td>
+      <td>30.77</td>
+      <td>9,397.96</td>
+      <td>305.47</td>
+    </tr>
+    <tr>
+      <td>30-34</td>
+      <td>F</td>
+      <td>7,309.56</td>
+      <td>152</td>
+      <td>48.09</td>
+      <td>9,188.65</td>
+      <td>191.08</td>
+    </tr>
+    <tr>
+      <td>35-39</td>
+      <td>M</td>
+      <td>4,967.42</td>
+      <td>95</td>
+      <td>52.29</td>
+      <td>4,967.42</td>
+      <td>95.00</td>
+    </tr>
+    <tr>
+      <td>40-44</td>
+      <td>M</td>
+      <td>4,102.78</td>
+      <td>61</td>
+      <td>67.26</td>
+      <td>4,102.78</td>
+      <td>61.00</td>
+    </tr>
+    <tr>
+      <td>35-39</td>
+      <td>F</td>
+      <td>5,737.94</td>
+      <td>72</td>
+      <td>79.69</td>
+      <td>5,737.94</td>
+      <td>72.00</td>
+    </tr>
+    <tr>
+      <td>45-49</td>
+      <td>M</td>
+      <td>7,063.47</td>
+      <td>82</td>
+      <td>86.14</td>
+      <td>7,063.47</td>
+      <td>82.00</td>
+    </tr>
+    <tr>
+      <td>40-44</td>
+      <td>F</td>
+      <td>7,019.74</td>
+      <td>80</td>
+      <td>87.75</td>
+      <td>5,615.79</td>
+      <td>64.00</td>
+    </tr>
+    <tr>
+      <td>45-49</td>
+      <td>F</td>
+      <td>11,985.17</td>
+      <td>87</td>
+      <td>137.76</td>
+      <td>9,588.14</td>
+      <td>69.60</td>
+    </tr>
+  </tbody>
+</table>
+<h2>5. Top interests by cost per purchase (at least 10 purchases)</h2>
+<table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>interest</th>
+      <th>ads</th>
+      <th>spent</th>
+      <th>purchases</th>
+      <th>ctr_pct</th>
+      <th>cost_per_purchase</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>31</td>
+      <td>25</td>
+      <td>299.10</td>
+      <td>16</td>
+      <td>0.0181</td>
+      <td>18.69</td>
+    </tr>
+    <tr>
+      <td>36</td>
+      <td>21</td>
+      <td>205.74</td>
+      <td>10</td>
+      <td>0.0139</td>
+      <td>20.57</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>25</td>
+      <td>503.45</td>
+      <td>19</td>
+      <td>0.0180</td>
+      <td>26.50</td>
+    </tr>
+    <tr>
+      <td>65</td>
+      <td>19</td>
+      <td>542.01</td>
+      <td>19</td>
+      <td>0.0214</td>
+      <td>28.53</td>
+    </tr>
+    <tr>
+      <td>101</td>
+      <td>7</td>
+      <td>757.69</td>
+      <td>25</td>
+      <td>0.0177</td>
+      <td>30.31</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>36</td>
+      <td>824.21</td>
+      <td>27</td>
+      <td>0.0181</td>
+      <td>30.53</td>
+    </tr>
+    <tr>
+      <td>112</td>
+      <td>7</td>
+      <td>483.80</td>
+      <td>15</td>
+      <td>0.0146</td>
+      <td>32.25</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>24</td>
+      <td>648.93</td>
+      <td>19</td>
+      <td>0.0157</td>
+      <td>34.15</td>
+    </tr>
+    <tr>
+      <td>111</td>
+      <td>6</td>
+      <td>370.65</td>
+      <td>10</td>
+      <td>0.0174</td>
+      <td>37.07</td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>77</td>
+      <td>5,045.19</td>
+      <td>132</td>
+      <td>0.0177</td>
+      <td>38.22</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Limitations</h2>
+<ul class="note">
+<li>Purchases can happen without a click (view-through), so purchases per click is not a clean rate; tests use clicks/impressions and spend/purchases instead.</li>
+<li>Campaigns differ in size and probably in goal, so cross-campaign comparisons are indicative only.</li>
+<li>The budget shift assumes constant cost per purchase, which is optimistic.</li>
+</ul>
+</body></html>

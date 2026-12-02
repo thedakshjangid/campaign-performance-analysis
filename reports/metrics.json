@@ -1,0 +1,60 @@
+{
+  "overall": {
+    "ads": 1143.0,
+    "impressions": 213434828.0,
+    "clicks": 38165.0,
+    "spent": 58705.23,
+    "enquiries": 3264.0,
+    "purchases": 1079.0,
+    "ctr_pct": 0.0179,
+    "cpc": 1.538,
+    "cpm": 0.275,
+    "cost_per_purchase": 54.41
+  },
+  "wasted_spend": {
+    "ads": 423.0,
+    "spent": 14754.42,
+    "share_of_spend_pct": 25.1
+  },
+  "tests": {
+    "ctr_women_vs_men": {
+      "group_a": "F",
+      "group_b": "M",
+      "ctr_a_pct": 0.0208,
+      "ctr_b_pct": 0.0145,
+      "relative_lift_pct": 43.4,
+      "z": 34.29,
+      "p_value": 1.258706646760513e-257
+    },
+    "cost_per_purchase_oldest_vs_youngest": {
+      "group_a": "30-34",
+      "group_b": "45-49",
+      "cost_per_purchase_a": 37.43,
+      "cost_per_purchase_b": 112.71,
+      "difference_b_minus_a": 75.28,
+      "ci95_low": 54.97,
+      "ci95_high": 101.44,
+      "ads_a": 201,
+      "ads_b": 148
+    }
+  },
+  "reallocation": {
+    "campaign": "Campaign C (1178)",
+    "budget_moved": 3800.98,
+    "share_of_campaign_spend_moved_pct": 6.8,
+    "from_segments": [
+      "40-44 F",
+      "45-49 F"
+    ],
+    "to_segments": [
+      "30-34 M",
+      "30-34 F"
+    ],
+    "purchases_before": 872,
+    "purchases_after_estimate": 940.1,
+    "extra_purchases_estimate": 68.1,
+    "lift_pct_estimate": 7.8,
+    "cost_per_purchase_before": 63.83,
+    "cost_per_purchase_after_estimate": 59.21
+  }
+}
