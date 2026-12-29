@@ -1,35 +1,23 @@
 # Facebook Ads Campaign Performance Analysis
 
-Which ads and audiences actually turn money into purchases, and where should the next rupee go?
+## The problem
 
-This project analyses a public dataset of **1,143 Facebook ads** from one advertiser's three campaigns (213 million impressions, 38,165 clicks, 1,079 purchases). It works out the usual ad metrics, checks whether the differences between audiences are real or just noise, and turns that into a budget recommendation.
+An advertiser ran 1,143 Facebook ads in three campaigns and spent 58,705. Which audiences turn that money into purchases, and where do the others drop off?
 
-![Cost per purchase by audience](reports/figures/cost_per_purchase_by_segment.png)
+I follow each audience through the funnel: **impressions → clicks → enquiries → purchases**.
 
-## What I found
+![Clicks per enquiry and enquiry-to-purchase rate by age group](reports/figures/funnel_by_age.png)
 
-1. **The biggest campaign is the most expensive.** Campaign C took 94.8% of the spend but brought 80.8% of purchases. Its cost per purchase was 63.83, against 15.81 for Campaign B. Campaign B is much smaller, so its low cost may not hold at a bigger budget.
-2. **The people who click most are not the ones who buy cheapest.** Women clicked 43% more often than men (CTR 0.0208% vs 0.0145%, two-proportion z-test p < 0.001). But in Campaign C, a purchase from women cost more than one from men in every age group.
-3. **Older audiences cost about three times more per purchase.** In Campaign C, a purchase from the 45-49 group cost 112.71 against 37.43 from 30-34. The 95% bootstrap interval for the gap is 54.97 to 101.44, so it is not noise.
-4. **A quarter of the budget bought nothing.** 423 ads spent 14,754 (25.1% of all spend) without a single purchase.
-5. **Recommendation.** Move about 6.8% of Campaign C's budget (3,801) from women aged 40-49 to people aged 30-34. If each audience kept its current cost per purchase, that adds about 68 purchases (+7.8%) for the same total spend. This is an upper-bound estimate, so I would test it on a small split before rolling it out.
+## Three findings
 
-The full report with tables is in [`reports/report.html`](reports/report.html).
+1. **Older audiences drop off between the click and the enquiry.** Ages 30-34 needed 6.6 clicks per enquiry; ages 45-49 needed 20.3. After an enquiry the two groups are close: 34.5% against 30.4% became purchases. The result is a cost per purchase of 30.88 against 99.76. The same pattern shows inside the biggest campaign alone (7.8 against 23.3 clicks per enquiry).
+2. **The people who click most are not the cheapest buyers.** Women clicked 43.4% more often than men (0.0208% against 0.0145%, two-proportion z-test, p < 0.001). But a purchase from women cost 69.70, against 41.44 from men.
+3. **A quarter of the spend had no purchase, but it was not all wasted.** 423 ads spent 14,754 (25.1%) without a purchase. 418 of them still brought at least one enquiry. Only 5 ads, with 235 of spend, brought neither.
 
-## How it works
+## Advice
 
-```
-data/raw/KAG_conversion_data.csv   public dataset (see Data below)
-sql/kpis.sql                       KPI queries: CTR, CPC, CPM, cost per purchase by campaign, audience and interest
-src/analysis.py                    loads + checks the data, runs the SQL in DuckDB, tests, budget model, charts, report
-tests/test_analysis.py             9 pytest tests
-reports/                           CSV tables, metrics.json, figures, report.html
-```
-
-- **Data checks first:** no duplicate ads, no negative values, no ad with more clicks than impressions or more purchases than enquiries. The pipeline stops if any check fails.
-- **Metrics in SQL:** the KPI tables are plain SQL queries run with DuckDB, so they can be moved to any SQL database.
-- **Is the difference real?** CTR between groups uses a two-proportion z-test. Cost per purchase is a ratio of two sums, so it uses a bootstrap (5,000 resamples of ads) for the confidence interval.
-- **Budget model:** rank Campaign C's age-gender audiences by cost per purchase, then move 20% of the two most expensive audiences' spend to the two cheapest, keeping the total the same.
+- **Find out why older clicks do not become enquiries.** The data cannot say why. I would test three things: the audience, the ad message, and the landing page.
+- **Try a small budget move in Campaign C.** Move 3,801 (6.8% of its spend) from women aged 40-49 to people aged 30-34. At today's cost per purchase, that is up to 68 more purchases (+7.8%) for the same spend. Test it on a small part of the budget first.
 
 ## Run it
 
@@ -39,13 +27,27 @@ python src/analysis.py
 pytest -q
 ```
 
-## Limitations
+| Path | What it is |
+|---|---|
+| `sql/kpis.sql` | all the metrics, as commented SQL |
+| `src/analysis.py` | loads and checks the data, runs the SQL in DuckDB, makes the charts and report |
+| `tests/test_analysis.py` | the tests |
+| `reports/` | result tables, charts and `report.html` |
+| `powerbi/` | clean CSV, DAX measures and steps for a Power BI dashboard (not built yet) |
 
-- Some purchases happen without a click (people who saw the ad and bought later), so purchases per click is not a clean rate. I use clicks/impressions and spend/purchases instead.
-- The three campaigns differ a lot in size and probably in goal, so comparing them is a pointer, not proof.
-- The budget model assumes cost per purchase stays the same when an audience gets more money. In practice it usually rises, so the real gain would be smaller.
-- Spend is in the dataset's own currency units, which the source does not state.
+## Limits
+
+- There are no sale values and no dates, so I cannot measure profit or trends.
+- Some enquiries and purchases happen without a click, so clicks per enquiry is a guide, not an exact rate.
+- The campaigns differ in size and probably in goal. Campaign C alone is 94.8% of the spend.
+- The budget estimate assumes cost per purchase stays the same when spend goes up. It usually rises, so 68 is an upper bound.
+- The z-test covers click-through rate only. It treats every impression as independent, but one person can see many ads. The other gaps are described, not tested.
+- The source does not say which currency the spend is in.
 
 ## Data
 
-"Sales Conversion Optimization" dataset, originally published on Kaggle, from an anonymous company's social media ad campaigns. The copy here comes from a public mirror on GitHub (mGalarnyk/Python_Tutorials). Columns: ad id, campaign id, age, gender, interest code, impressions, clicks, spend, total conversions (enquiries) and approved conversions (purchases).
+"Sales Conversion Optimization" dataset, originally published on Kaggle, from an anonymous company's social media ad campaigns. The copy here comes from a public mirror on GitHub (mGalarnyk/Python_Tutorials). In this project, enquiries are `Total_Conversion` and purchases are `Approved_Conversion`.
+
+## AI help
+
+An AI assistant (Claude) helped write the code and text in this project.

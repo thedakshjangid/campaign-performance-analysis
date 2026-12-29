@@ -3,19 +3,76 @@
     "ads": 1143.0,
     "impressions": 213434828.0,
     "clicks": 38165.0,
-    "spent": 58705.23,
     "enquiries": 3264.0,
     "purchases": 1079.0,
+    "spent": 58705.23,
     "ctr_pct": 0.0179,
     "cpc": 1.538,
     "cpm": 0.275,
+    "clicks_per_enquiry": 11.7,
+    "enquiry_to_purchase_pct": 33.1,
+    "cost_per_enquiry": 17.99,
     "cost_per_purchase": 54.41
   },
-  "wasted_spend": {
+  "no_purchase_ads": {
     "ads": 423.0,
     "spent": 14754.42,
-    "share_of_spend_pct": 25.1
+    "share_of_spend_pct": 25.1,
+    "enquiries": 635.0,
+    "ads_with_enquiry": 418.0,
+    "ads_without_enquiry": 5.0,
+    "spent_without_enquiry": 234.87
   },
+  "funnel_by_age": [
+    {
+      "age": "30-34",
+      "impressions": 67993019.0,
+      "clicks": 9483.0,
+      "enquiries": 1431.0,
+      "purchases": 494.0,
+      "spent": 15252.4,
+      "ctr_pct": 0.0139,
+      "clicks_per_enquiry": 6.6,
+      "enquiry_to_purchase_pct": 34.5,
+      "cost_per_purchase": 30.88
+    },
+    {
+      "age": "35-39",
+      "impressions": 42104644.0,
+      "clicks": 7094.0,
+      "enquiries": 626.0,
+      "purchases": 207.0,
+      "spent": 11112.43,
+      "ctr_pct": 0.0168,
+      "clicks_per_enquiry": 11.3,
+      "enquiry_to_purchase_pct": 33.1,
+      "cost_per_purchase": 53.68
+    },
+    {
+      "age": "40-44",
+      "impressions": 39604307.0,
+      "clicks": 7736.0,
+      "enquiries": 523.0,
+      "purchases": 170.0,
+      "spent": 11589.73,
+      "ctr_pct": 0.0195,
+      "clicks_per_enquiry": 14.8,
+      "enquiry_to_purchase_pct": 32.5,
+      "cost_per_purchase": 68.17
+    },
+    {
+      "age": "45-49",
+      "impressions": 63732858.0,
+      "clicks": 13852.0,
+      "enquiries": 684.0,
+      "purchases": 208.0,
+      "spent": 20750.67,
+      "ctr_pct": 0.0217,
+      "clicks_per_enquiry": 20.3,
+      "enquiry_to_purchase_pct": 30.4,
+      "cost_per_purchase": 99.76
+    }
+  ],
   "tests": {
     "ctr_women_vs_men": {
       "group_a": "F",
@@ -25,17 +82,6 @@
       "relative_lift_pct": 43.4,
       "z": 34.29,
       "p_value": 1.258706646760513e-257
-    },
-    "cost_per_purchase_oldest_vs_youngest": {
-      "group_a": "30-34",
-      "group_b": "45-49",
-      "cost_per_purchase_a": 37.43,
-      "cost_per_purchase_b": 112.71,
-      "difference_b_minus_a": 75.28,
-      "ci95_low": 54.97,
-      "ci95_high": 101.44,
-      "ads_a": 201,
-      "ads_b": 148
     }
   },
   "reallocation": {

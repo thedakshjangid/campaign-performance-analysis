@@ -1,2 +1,2 @@
-ads,impressions,clicks,spent,enquiries,purchases,ctr_pct,cpc,cpm,cost_per_purchase
-1143,213434828.0,38165.0,58705.23,3264.0,1079.0,0.0179,1.538,0.275,54.41
+ads,impressions,clicks,enquiries,purchases,spent,ctr_pct,cpc,cpm,clicks_per_enquiry,enquiry_to_purchase_pct,cost_per_enquiry,cost_per_purchase
+1143,213434828.0,38165.0,3264.0,1079.0,58705.23,0.0179,1.538,0.275,11.7,33.1,17.99,54.41

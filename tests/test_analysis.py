@@ -1,7 +1,6 @@
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import pytest
 
@@ -69,10 +68,40 @@ def test_ctr_test_on_known_numbers():
     assert r["p_value"] < 0.05
 
 
-def test_bootstrap_interval_contains_point_estimate(df):
-    c = df[df.campaign_id == 1178]
-    r = a.cost_per_purchase_bootstrap(c, "age", "30-34", "45-49", n_boot=500)
-    assert r["ci95_low"] <= r["difference_b_minus_a"] <= r["ci95_high"]
+def test_ctr_test_finds_no_gap_when_rates_are_equal():
+    same = tiny().assign(clicks=10)
+    r = a.ctr_test(same, "gender", "F", "M")
+    assert r["z"] == 0
+    assert r["p_value"] == pytest.approx(1.0)
+
+
+def test_funnel_on_known_numbers():
+    f = a.run_sql(tiny())["funnel_by_age"].set_index("age")
+    assert f.loc["45-49", "clicks_per_enquiry"] == 7.5         # 30 clicks / 4 enquiries
+    assert f.loc["45-49", "enquiry_to_purchase_pct"] == 50.0   # 2 purchases / 4 enquiries
+    assert f.loc["45-49", "cost_per_purchase"] == 60.0         # 120 spent / 2 purchases
+
+
+@pytest.mark.parametrize("name", ["funnel_by_age", "funnel_by_gender", "funnel_by_age_gender"])
+def test_funnel_groups_add_up_to_the_total(df, name):
+    t = a.run_sql(df)
+    for step in ["impressions", "clicks", "enquiries", "purchases"]:
+        assert t[name][step].sum() == t["overall"][step].iloc[0]
+
+
+def test_no_purchase_ads_match_pandas(df):
+    n = a.run_sql(df)["no_purchase_ads"].iloc[0]
+    rows = df[(df.spent > 0) & (df.approved_conversion == 0)]
+    assert n.ads == len(rows)
+    assert n.ads_with_enquiry == (rows.total_conversion > 0).sum()
+    assert n.ads_with_enquiry + n.ads_without_enquiry == n.ads
+
+
+def test_powerbi_file_keeps_every_ad_and_total(df):
+    out = a.export_for_powerbi(df)
+    assert len(out) == len(df)
+    assert out.enquiries.sum() == df.total_conversion.sum()
+    assert out.purchases.sum() == df.approved_conversion.sum()
 
 
 def test_reallocation_keeps_total_budget(df):
