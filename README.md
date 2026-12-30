@@ -33,7 +33,7 @@ pytest -q
 | `src/analysis.py` | loads and checks the data, runs the SQL in DuckDB, makes the charts and report |
 | `tests/test_analysis.py` | the tests |
 | `reports/` | result tables, charts and `report.html` |
-| `powerbi/` | clean CSV, DAX measures and steps for a Power BI dashboard (not built yet) |
+| `powerbi/` | the Power BI dashboard: open `FacebookAdsDashboard.pbip` in Power BI Desktop and click Refresh. Also the clean CSV, DAX measures and build steps |
 
 ## Limits
 
@@ -47,7 +47,3 @@ pytest -q
 ## Data
 
 "Sales Conversion Optimization" dataset, originally published on Kaggle, from an anonymous company's social media ad campaigns. The copy here comes from a public mirror on GitHub (mGalarnyk/Python_Tutorials). In this project, enquiries are `Total_Conversion` and purchases are `Approved_Conversion`.
-
-## AI help
-
-An AI assistant (Claude) helped write the code and text in this project.

@@ -1,6 +1,6 @@
 # Power BI dashboard: build guide
 
-**Status: not built yet.** This folder has what you need to build it.
+**Status: built.** Open `FacebookAdsDashboard.pbip` in Power BI Desktop, then click Home > Refresh. The steps below show how to build a similar page by hand.
 
 - Data: `ads_clean.csv`. One row is one ad. `python src/analysis.py` creates it.
 - You need Power BI Desktop. It is free and runs on Windows only. Install it from the Microsoft Store.

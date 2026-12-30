@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FacebookAdsDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cad2d8ed-6d4b-5f67-a348-c586ba64fb1e"
+  }
+}
